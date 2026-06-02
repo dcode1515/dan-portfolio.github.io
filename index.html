@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danrick C. Tekiko | Full Stack Developer</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Particles.js Library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <style>
+        /* --- VARIABLES & THEME --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --primary-blue: #0056b3; 
+            --secondary-blue: #007bff;
+            --accent-light: #e3f2fd;
+            --card-bg: #ffffff;
+            --border-color: #dddddd;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #0056b3, #007bff);
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --primary-blue: #38bdf8; 
+            --secondary-blue: #0ea5e9;
+            --accent-light: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --shadow: 0 5px 15px rgba(0,0,0,0.4);
+            --gradient: linear-gradient(135deg, #0ea5e9, #38bdf8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: background 0.3s, color 0.3s; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary-blue); white-space: nowrap; }
+        
+        .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; position: relative; font-size: 0.9rem; white-space: nowrap; }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0;
+            background: var(--primary-blue); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+        .lang-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .lang-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        .lang-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover { color: var(--primary-blue); transform: rotate(15deg); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 5%;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        .hero-content { max-width: 600px; z-index: 2; }
+        .hero h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; }
+        .hero h1 span { color: var(--primary-blue); }
+        .typewriter { border-right: 3px solid var(--primary-blue); animation: blink 0.75s step-end infinite; }
+        .hero p { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9; }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            background: var(--gradient);
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 86, 179, 0.3);
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .btn:hover { transform: translateY(-3px); }
+
+        .hero-visual { 
+            position: relative; 
+            width: 400px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 2; 
+        }
+
+        .orbit-wrapper {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 240px; 
+            height: 240px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--bg-color);
+            box-shadow: var(--shadow);
+            z-index: 5;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.3s; 
+        }
+
+        .orbit {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            border-radius: 50%;
+            border: 1px dashed var(--border-color);
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+        }
+
+        .tech-item {
+            position: absolute;
+            width: 60px; 
+            height: 60px;
+            background: var(--card-bg);
+            border: 1px solid var(--primary-blue);
+            border-radius: 50%;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+
+        .tech-item:nth-child(1) { top: -30px; left: 50%; transform: translateX(-50%); }
+        .tech-item:nth-child(2) { top: 15%; right: 0; }
+        .tech-item:nth-child(3) { bottom: 15%; right: 0; }
+        .tech-item:nth-child(4) { bottom: -30px; left: 50%; transform: translateX(-50%); }
+        .tech-item:nth-child(5) { bottom: 15%; left: 0; }
+        .tech-item:nth-child(6) { top: 15%; left: 0; }
+
+        .interact-btn {
+            padding: 10px 25px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        .interact-btn:hover { transform: scale(1.05); }
+        .interact-btn i { animation: spin-slow 3s linear infinite; }
+
+        .spin-crazy { animation: spin-fast 0.5s linear infinite !important; }
+        .profile-bounce { animation: profileBounce 0.5s ease !important; }
+
+        section { padding: 80px 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; color: var(--primary-blue); }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-card { background: var(--card-bg); padding: 30px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: var(--shadow); }
+
+        .timeline { max-width: 800px; margin: 0 auto; position: relative; border-left: 2px solid var(--primary-blue); padding-left: 30px; }
+        .timeline-item { margin-bottom: 40px; position: relative; opacity: 0; transform: translateY(20px); transition: all 0.6s; }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -36px; top: 5px;
+            width: 10px; height: 10px; background: var(--primary-blue); border-radius: 50%;
+            border: 4px solid var(--bg-color);
+        }
+        .timeline-date { color: var(--secondary-blue); font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+        .timeline-role { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
+        .timeline-company { font-style: italic; opacity: 0.8; margin-bottom: 10px; }
+
+        .category-group { margin-bottom: 50px; }
+        .category-header { font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid var(--accent-light); display: inline-block; padding-bottom: 5px; }
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px; }
+        .tech-box {
+            background: var(--card-bg); padding: 20px; text-align: center;
+            border-radius: 10px; border: 1px solid var(--border-color);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .tech-box:hover { transform: translateY(-5px); border-color: var(--primary-blue); }
+        .tech-box i { font-size: 2rem; margin-bottom: 10px; color: var(--primary-blue); }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 15px 30px rgba(0, 86, 179, 0.15);
+        }
+
+        .project-header {
+            height: 180px;
+            background: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 4rem;
+        }
+        
+        .project-body { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+        .project-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; color: var(--text-color); }
+        .project-desc { font-size: 0.95rem; opacity: 0.8; margin-bottom: 20px; line-height: 1.6; flex-grow: 1; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+        .tag {
+            font-size: 0.75rem; padding: 6px 12px; background: var(--accent-light);
+            color: var(--primary-blue); border-radius: 20px; font-weight: 600;
+        }
+
+        .contact-container { max-width: 600px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: var(--shadow); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border-radius: 8px;
+            border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-blue); }
+        
+        footer { text-align: center; padding: 30px; background: var(--accent-light); margin-top: 50px; }
+
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        @keyframes spin-fast { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes blink { 50% { border-color: transparent; } }
+        @keyframes profileBounce { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(0.9); } }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 100px; gap: 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-visual { width: 300px; margin-bottom: 30px; }
+            .orbit-wrapper { width: 260px; height: 260px; margin-bottom: 20px; }
+            .profile-img { width: 180px; height: 180px; }
+            .tech-item { width: 45px; height: 45px; font-size: 1.2rem; }
+            .tech-item:nth-child(1) { top: -22px; }
+            .tech-item:nth-child(4) { bottom: -22px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .project-grid { grid-template-columns: 1fr; }
+            .mobile-menu-btn { display: block; }
+            .nav-right { gap: 8px; }
+            .lang-switcher { gap: 2px; }
+            .lang-btn { padding: 3px 6px; font-size: 0.7rem; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                height: calc(100vh - 70px);
+                width: 70%;
+                background: var(--card-bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 60px;
+                gap: 25px;
+                transition: right 0.4s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                border-left: 1px solid var(--border-color);
+                z-index: 1001;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">&lt;Danrick /&gt;</div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" data-i18n="nav_home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#about" data-i18n="nav_about" onclick="closeMenu()">About</a></li>
+            <li><a href="#history" data-i18n="nav_history" onclick="closeMenu()">History</a></li>
+            <li><a href="#stack" data-i18n="nav_stack" onclick="closeMenu()">Tech Stack</a></li>
+            <li><a href="#projects" data-i18n="nav_projects" onclick="closeMenu()">Projects</a></li>
+            <li><a href="#contact" data-i18n="nav_contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="en" title="English">EN</button>
+                <button class="lang-btn" data-lang="fil" title="Filipino">FIL</button>
+                <button class="lang-btn" data-lang="ja" title="日本語">日本語</button>
+                <button class="lang-btn" data-lang="es" title="Español">ES</button>
+            </div>
+            
+            <button class="theme-toggle nav-theme" id="themeToggle" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            
+            <button class="mobile-menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero_greeting">I'm <br><span>Danrick C. Tekiko</span></h1>
+            <h2><span data-i18n="hero_i_am">I am a</span> <span class="typewriter" id="typewriter"></span></h2>
+            <p data-i18n="hero_desc">Building scalable web applications with modern technologies. Expert in Laravel, Vue.js, React.js and Full Stack Development.</p>
+            <a href="#projects" class="btn" data-i18n="hero_btn">View My Work</a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="orbit-wrapper" id="orbitContainer">
+                <div class="orbit">
+                    <div class="tech-item"><i class="fab fa-laravel"></i></div>
+                    <div class="tech-item"><i class="fab fa-vuejs"></i></div>
+                    <div class="tech-item"><i class="fab fa-docker"></i></div>
+                    <div class="tech-item"><i class="fas fa-database"></i></div>
+                    <div class="tech-item"><i class="fab fa-node-js"></i></div>
+                    <div class="tech-item"><i class="fab fa-react"></i></div>
+                </div>
+                <img 
+                    src="images/dan1.jfif" 
+                    data-normal-src="images/dan1.jfif"
+                    data-tired-src="images/sleepdan.jfif" 
+                    alt="Danrick C. Tekiko" 
+                    class="profile-img" 
+                    id="profilePic"
+                    onerror="this.src='https://picsum.photos/seed/danrick/280/280'"
+                >
+            </div>
+            <button class="interact-btn" id="spinBtn">
+                <span data-i18n="spin_btn">Spin</span>
+                <i class="fas fa-sync-alt"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title" data-i18n="about_title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p data-i18n="about_p1">Hello! I'm Danrick C. Tekiko, a passionate Full Stack Developer based in the Philippines. I specialize in building robust backend systems and interactive frontend interfaces.</p>
+                <p data-i18n="about_p2">With a strong foundation in modern web technologies, I transform complex problems into elegant, user-friendly solutions. I am constantly learning new tools to stay ahead in the tech industry.</p>
+                <div style="margin-top: 20px; display: flex; gap: 20px; justify-content: flex-start;">
+                    <div><strong>5+</strong><br><span data-i18n="about_years">Years Exp.</span></div>
+                    <div><strong>20+</strong><br><span data-i18n="about_projects">Projects</span></div>
+                    <div><strong>10+</strong><br><span data-i18n="about_clients">Happy Clients</span></div>
+                </div>
+            </div>
+            <div class="about-card">
+                <h3><i class="fas fa-code"></i> <span data-i18n="about_philosophy">My Philosophy</span></h3>
+                <p style="margin-top: 15px;" data-i18n="about_quote">"Clean code, efficient architecture, and user-centric design are the pillars of my development process."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work History Section -->
+    <section id="history" style="background-color: var(--accent-light);">
+        <h2 class="section-title" data-i18n="history_title">Work History</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2022 - Present</div>
+                <div class="timeline-role" data-i18n="history_role1">Full Stack Developer</div>
+                <div class="timeline-company">Department of Environment and Natural Resources XI (DENR XI)</div>
+                <p data-i18n="history_desc1">Leading development of enterprise web apps using Laravel and Vue.js. Managing system architecture and database optimization.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2021 - 2022</div>
+                <div class="timeline-role" data-i18n="history_role2">Freelance Web Developer</div>
+                <div class="timeline-company" data-i18n="history_company2">Self-Employed</div>
+                <p data-i18n="history_desc2">Developed custom web solutions for various clients, focusing on e-commerce and CMS platforms.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2020 - 2021</div>
+                <div class="timeline-role" data-i18n="history_role3">Web Developer</div>
+                <div class="timeline-company">City Government of Davao</div>
+                <p data-i18n="history_desc3">Contributed to the digital transformation initiatives of the city government, including the Covid Management System.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2019 - 2020</div>
+                <div class="timeline-role" data-i18n="history_role4">Freelance Web Developer</div>
+                <div class="timeline-company" data-i18n="history_company4">Self-Employed</div>
+                <p data-i18n="history_desc4">Provided frontend development services and UI/UX implementation for small to medium businesses.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2018</div>
+                <div class="timeline-role" data-i18n="history_role5">Junior Web Developer</div>
+                <div class="timeline-company">Segworks Technologies in SPMC</div>
+                <p data-i18n="history_desc5">Worked on hospital information systems using Native PHP and MySQL.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2017 (1 Month)</div>
+                <div class="timeline-role" data-i18n="history_role6">Software Developer (OJT)</div>
+                <div class="timeline-company">Advance Infinit Solutions</div>
+                <p data-i18n="history_desc6">Developed desktop applications using VB.NET and MySQL.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2017 (1 Month)</div>
+                <div class="timeline-role" data-i18n="history_role7">IT Technician (OJT)</div>
+                <div class="timeline-company">DENR Region 11 - CENRO Davao</div>
+                <p data-i18n="history_desc7">Handled hardware maintenance, network configuration, and basic software troubleshooting.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack">
+        <h2 class="section-title" data-i18n="stack_title">Tech Stack</h2>
+        <div class="category-group">
+            <h3 class="category-header"><i class="fas fa-laptop-code"></i> <span data-i18n="stack_frontend">Frontend</span></h3>
+            <div class="tech-grid">
+                <div class="tech-box"><i class="fab fa-html5"></i><p>HTML 5</p></div>
+                <div class="tech-box"><i class="fab fa-css3-alt"></i><p>CSS 3</p></div>
+                <div class="tech-box"><i class="fab fa-bootstrap"></i><p>Bootstrap 4</p></div>
+                <div class="tech-box"><i class="fab fa-vuejs"></i><p>Vue.js</p></div>
+                <div class="tech-box"><i class="fab fa-react"></i><p>React.js</p></div>
+            </div>
+        </div>
+        <div class="category-group">
+            <h3 class="category-header"><i class="fas fa-server"></i> <span data-i18n="stack_backend">Backend</span></h3>
+            <div class="tech-grid">
+                <div class="tech-box"><i class="fab fa-laravel"></i><p>Laravel</p></div>
+                <div class="tech-box"><i class="fab fa-node-js"></i><p>Node.js</p></div>
+                <div class="tech-box"><i class="fab fa-php"></i><p>Native PHP</p></div>
+            </div>
+        </div>
+        <div class="category-group">
+            <h3 class="category-header"><i class="fas fa-database"></i> <span data-i18n="stack_database">Database</span></h3>
+            <div class="tech-grid">
+                <div class="tech-box"><i class="fas fa-database"></i><p>MySQL</p></div>
+                <div class="tech-box"><i class="fas fa-elephant"></i><p>PostgreSQL</p></div>
+                <div class="tech-box"><i class="fas fa-fire"></i><p>Firebase</p></div>
+            </div>
+        </div>
+        <div class="category-group">
+            <h3 class="category-header"><i class="fas fa-tools"></i> <span data-i18n="stack_tools">Tools & DevOps</span></h3>
+            <div class="tech-grid">
+                <div class="tech-box"><i class="fab fa-docker"></i><p>Docker</p></div>
+                <div class="tech-box"><i class="fas fa-wrench"></i><p>Postman</p></div>
+                <div class="tech-box"><i class="fas fa-terminal"></i><p>Laragon</p></div>
+                <div class="tech-box"><i class="fas fa-window-maximize"></i><p>VB.NET</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background-color: var(--accent-light);">
+        <h2 class="section-title" data-i18n="projects_title">Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-header"><i class="fas fa-landmark"></i></div>
+                <div class="project-body">
+                    <h3 class="project-title" data-i18n="project1_title">LGU Complaint Tracking System Davao Oriental</h3>
+                    <p class="project-desc" data-i18n="project1_desc">A comprehensive community tracking system designed to streamline complaint management for the local government unit.</p>
+                    <div class="project-tags"><span class="tag">Laravel</span><span class="tag">Vue.js2</span><span class="tag" data-i18n="tag_government">Government</span></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header"><i class="fas fa-heart-pulse"></i></div>
+                <div class="project-body">
+                    <h3 class="project-title" data-i18n="project2_title">Hospital Blood Locator Web and Mobile</h3>
+                    <p class="project-desc" data-i18n="project2_desc">Real-time cross-platform application enabling hospitals to track and manage blood inventory efficiently.</p>
+                    <div class="project-tags"><span class="tag">AngularJS</span><span class="tag">Firebase</span><span class="tag" data-i18n="tag_mobile">Mobile</span><span class="tag" data-i18n="tag_web">Web</span></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header"><i class="fas fa-file-medical-alt"></i></div>
+                <div class="project-body">
+                    <h3 class="project-title" data-i18n="project3_title">Covid Management System for City Government of Davao</h3>
+                    <p class="project-desc" data-i18n="project3_desc">Robust tracking and reporting platform to manage pandemic data, vaccination status, and health metrics.</p>
+                    <div class="project-tags"><span class="tag">Laravel</span><span class="tag">Vue.js</span><span class="tag">PostgreSQL</span><span class="tag" data-i18n="tag_analytics">Analytics</span></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header"><i class="fas fa-city"></i></div>
+                <div class="project-body">
+                    <h3 class="project-title" data-i18n="project4_title">Barangay Management System</h3>
+                    <p class="project-desc" data-i18n="project4_desc">Complete administrative solution for barangay operations including profiling, document requests, and blotter records.</p>
+                    <div class="project-tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Vue.js</span><span class="tag">Bootstrap 4</span></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header"><i class="fas fa-user-tie"></i></div>
+                <div class="project-body">
+                    <h3 class="project-title" data-i18n="project5_title">Online Recruitment and Selection Placement System</h3>
+                    <p class="project-desc" data-i18n="project5_desc">Automated hiring platform designed to streamline the recruitment process, applicant tracking, and selection.</p>
+                    <div class="project-tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Vue.js 2</span><span class="tag">Bootstrap 4</span></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header"><i class="fas fa-cash-register"></i></div>
+                <div class="project-body">
+                    <h3 class="project-title" data-i18n="project6_title">Inventory Management System with POS</h3>
+                    <p class="project-desc" data-i18n="project6_desc">Desktop-based application for tracking stock levels, managing suppliers, and handling Point-of-Sale transactions.</p>
+                    <div class="project-tags"><span class="tag">VB.10</span><span class="tag">MySQL</span><span class="tag" data-i18n="tag_desktop">Desktop App</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title" data-i18n="contact_title">Contact Us</h2>
+        <div class="contact-container">
+            <form method="POST" action="">
+                <div class="form-group">
+                    <label data-i18n="contact_name">Name</label>
+                    <input type="text" name="name" data-i18n-placeholder="contact_name_placeholder" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_email">Email</label>
+                    <input type="email" name="email" data-i18n-placeholder="contact_email_placeholder" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="contact_message">Message</label>
+                    <textarea name="message" rows="5" data-i18n-placeholder="contact_message_placeholder" placeholder="How can I help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;" data-i18n="contact_send">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer_version">Portfolio Version 1</p>
+        <p data-i18n="footer_copy">&copy; 2026 Danrick C. Tekiko. All Rights Reserved.</p>
+        <div style="margin-top: 10px; font-size: 1.2rem;">
+            <i class="fab fa-github" style="margin: 0 10px; cursor: pointer;"></i>
+            <i class="fab fa-linkedin" style="margin: 0 10px; cursor: pointer;"></i>
+            <i class="fas fa-envelope" style="margin: 0 10px; cursor: pointer;"></i>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- Translations Object ---
+        const translations = {
+            en: {
+                nav_home: "Home", nav_about: "About", nav_history: "History", nav_stack: "Tech Stack",
+                nav_projects: "Projects", nav_contact: "Contact",
+                hero_greeting: "I'm <br><span>Danrick C. Tekiko</span>", hero_i_am: "I am a", hero_desc: "Building scalable web applications with modern technologies. Expert in Laravel, Vue.js, React.js and Full Stack Development.",
+                hero_btn: "View My Work", spin_btn: "Spin",
+                about_title: "About Me", about_p1: "Hello! I'm Danrick C. Tekiko, a passionate Full Stack Developer based in the Philippines. I specialize in building robust backend systems and interactive frontend interfaces.",
+                about_p2: "With a strong foundation in modern web technologies, I transform complex problems into elegant, user-friendly solutions. I am constantly learning new tools to stay ahead in the tech industry.",
+                about_years: "Years Exp.", about_projects: "Projects", about_clients: "Happy Clients",
+                about_philosophy: "My Philosophy", about_quote: '"Clean code, efficient architecture, and user-centric design are the pillars of my development process."',
+                history_title: "Work History", history_role1: "Full Stack Developer", history_desc1: "Leading development of enterprise web apps using Laravel and Vue.js. Managing system architecture and database optimization.",
+                history_role2: "Freelance Web Developer", history_company2: "Self-Employed", history_desc2: "Developed custom web solutions for various clients, focusing on e-commerce and CMS platforms.",
+                history_role3: "Web Developer", history_desc3: "Contributed to the digital transformation initiatives of the city government, including the Covid Management System.",
+                history_role4: "Freelance Web Developer", history_company4: "Self-Employed", history_desc4: "Provided frontend development services and UI/UX implementation for small to medium businesses.",
+                history_role5: "Junior Web Developer", history_desc5: "Worked on hospital information systems using Native PHP and MySQL.",
+                history_role6: "Software Developer (OJT)", history_desc6: "Developed desktop applications using VB.NET and MySQL.",
+                history_role7: "IT Technician (OJT)", history_desc7: "Handled hardware maintenance, network configuration, and basic software troubleshooting.",
+                stack_title: "Tech Stack", stack_frontend: "Frontend", stack_backend: "Backend", stack_database: "Database", stack_tools: "Tools & DevOps",
+                projects_title: "Featured Projects",
+                project1_title: "LGU Complaint Tracking System Davao Oriental", project1_desc: "A comprehensive community tracking system designed to streamline complaint management for the local government unit.",
+                project2_title: "Hospital Blood Locator Web and Mobile", project2_desc: "Real-time cross-platform application enabling hospitals to track and manage blood inventory efficiently.",
+                project3_title: "Covid Management System for City Government of Davao", project3_desc: "Robust tracking and reporting platform to manage pandemic data, vaccination status, and health metrics.",
+                project4_title: "Barangay Management System", project4_desc: "Complete administrative solution for barangay operations including profiling, document requests, and blotter records.",
+                project5_title: "Online Recruitment and Selection Placement System", project5_desc: "Automated hiring platform designed to streamline the recruitment process, applicant tracking, and selection.",
+                project6_title: "Inventory Management System with POS", project6_desc: "Desktop-based application for tracking stock levels, managing suppliers, and handling Point-of-Sale transactions.",
+                tag_government: "Government", tag_mobile: "Mobile", tag_web: "Web", tag_analytics: "Analytics", tag_desktop: "Desktop App",
+                contact_title: "Contact Us", contact_name: "Name", contact_name_placeholder: "Your Name",
+                contact_email: "Email", contact_email_placeholder: "Your Email",
+                contact_message: "Message", contact_message_placeholder: "How can I help you?",
+                contact_send: "Send Message",
+                footer_version: "Portfolio Version 1", footer_copy: "© 2026 Danrick C. Tekiko. All Rights Reserved."
+            },
+            fil: {
+                nav_home: "Home", nav_about: "Tungkol", nav_history: "Kasaysayan", nav_stack: "Tech Stack",
+                nav_projects: "Mga Proyekto", nav_contact: "Kontak",
+                hero_greeting: "Ako si <br><span>Danrick C. Tekiko</span>", hero_i_am: "Ako ay isang", hero_desc: "Gumagawa ng scalable web applications gamit ang modernong teknolohiya. Dalubhasa sa Laravel, Vue.js, React.js at Full Stack Development.",
+                hero_btn: "Tingnan ang Aking Trabaho", spin_btn: "Iikot",
+                about_title: "Tungkol Sa Akin", about_p1: "Kumusta! Ako si Danrick C. Tekiko, isang passionate Full Stack Developer na nakabase sa Pilipinas. Dalubhasa ako sa pagbuo ng matatag na backend systems at interactive frontend interfaces.",
+                about_p2: "Sa matibay na pundasyon sa modernong web technologies, ginagawa kong elegante at user-friendly na solusyon ang mga kumplikadong problema. Patuloy akong nag-aaral ng mga bagong tools para manatiling nangunguna sa tech industry.",
+                about_years: "Taon ng Karanasan", about_projects: "Mga Proyekto", about_clients: "Masayang Kliyente",
+                about_philosophy: "Aking Pilosopiya", about_quote: '"Malinis na code, mahusay na arkitektura, at disenyong nakatuon sa gumagamit ang mga haligi ng aking proseso ng development."',
+                history_title: "Kasaysayan ng Trabaho", history_role1: "Full Stack Developer", history_desc1: "Nangunguna sa development ng enterprise web apps gamit ang Laravel at Vue.js. Namamahala ng system architecture at database optimization.",
+                history_role2: "Freelance Web Developer", history_company2: "Self-Employed", history_desc2: "Gumawa ng custom web solutions para sa iba't ibang kliyente, nakatuon sa e-commerce at CMS platforms.",
+                history_role3: "Web Developer", history_desc3: "Nag-ambag sa digital transformation initiatives ng city government, kabilang ang Covid Management System.",
+                history_role4: "Freelance Web Developer", history_company4: "Self-Employed", history_desc4: "Nagbigay ng frontend development services at UI/UX implementation para sa small to medium businesses.",
+                history_role5: "Junior Web Developer", history_desc5: "Nagtrabaho sa hospital information systems gamit ang Native PHP at MySQL.",
+                history_role6: "Software Developer (OJT)", history_desc6: "Gumawa ng desktop applications gamit ang VB.NET at MySQL.",
+                history_role7: "IT Technician (OJT)", history_desc7: "Nangasiwa ng hardware maintenance, network configuration, at basic software troubleshooting.",
+                stack_title: "Tech Stack", stack_frontend: "Frontend", stack_backend: "Backend", stack_database: "Database", stack_tools: "Tools at DevOps",
+                projects_title: "Mga Tampok na Proyekto",
+                project1_title: "LGU Complaint Tracking System Davao Oriental", project1_desc: "Isang komprehensibong community tracking system na dinisenyo para mapadali ang complaint management para sa local government unit.",
+                project2_title: "Hospital Blood Locator Web at Mobile", project2_desc: "Real-time cross-platform application na nagbibigay-daan sa mga ospital na subaybayan at pamahalaan ang blood inventory nang mahusay.",
+                project3_title: "Covid Management System para sa City Government of Davao", project3_desc: "Matatag na tracking at reporting platform para pamahalaan ang pandemic data, vaccination status, at health metrics.",
+                project4_title: "Barangay Management System", project4_desc: "Kumpletong administrative solution para sa operasyon ng barangay kabilang ang profiling, document requests, at blotter records.",
+                project5_title: "Online Recruitment and Selection Placement System", project5_desc: "Automated hiring platform na dinisenyo para mapadali ang proseso ng recruitment, applicant tracking, at selection.",
+                project6_title: "Inventory Management System with POS", project6_desc: "Desktop-based application para sa pagsubaybay ng stock levels, pamamahala ng suppliers, at Point-of-Sale transactions.",
+                tag_government: "Gobyerno", tag_mobile: "Mobile", tag_web: "Web", tag_analytics: "Analytics", tag_desktop: "Desktop App",
+                contact_title: "Makipag-ugnayan", contact_name: "Pangalan", contact_name_placeholder: "Iyong Pangalan",
+                contact_email: "Email", contact_email_placeholder: "Iyong Email",
+                contact_message: "Mensahe", contact_message_placeholder: "Paano kita matutulungan?",
+                contact_send: "Ipadala ang Mensahe",
+                footer_version: "Portfolio Bersyon 1", footer_copy: "© 2026 Danrick C. Tekiko. Lahat ng Karapatan ay Nakalaan."
+            },
+            ja: {
+                nav_home: "ホーム", nav_about: "概要", nav_history: "経歴", nav_stack: "技術スタック",
+                nav_projects: "プロジェクト", nav_contact: "お問い合わせ",
+                hero_greeting: "<span>Danrick C. Tekiko</span>です", hero_i_am: "私は", hero_desc: "最新技術でスケーラブルなWebアプリケーションを構築。Laravel、Vue.js、React.js、フルスタック開発のエキスパートです。",
+                hero_btn: "作品を見る", spin_btn: "回転",
+                about_title: "私について", about_p1: "こんにちは！Danrick C. Tekikoです。フィリピンを拠点とする情熱的なフルスタック開発者です。堅牢なバックエンドシステムとインタラクティブなフロントエンドインターフェースの構築を専門としています。",
+                about_p2: "最新のWeb技術の強固な基盤を持ち、複雑な問題をエレガントでユーザーフレンドリーなソリューションに変えます。技術業界で先を行くために常に新しいツールを学んでいます。",
+                about_years: "経験年数", about_projects: "プロジェクト", about_clients: "満足したクライアント",
+                about_philosophy: "私の哲学", about_quote: "「クリーンなコード、効率的なアーキテクチャ、ユーザー中心のデザインが私の開発プロセスの柱です。」",
+                history_title: "職歴", history_role1: "フルスタック開発者", history_desc1: "LaravelとVue.jsを使用したエンタープライズWebアプリの開発をリード。システムアーキテクチャとデータベース最適化を管理。",
+                history_role2: "フリーランスWeb開発者", history_company2: "自営業", history_desc2: "eコマースとCMSプラットフォームに焦点を当て、様々なクライアント向けにカスタムWebソリューションを開発。",
+                history_role3: "Web開発者", history_desc3: "Covid管理システムを含む、市政府のデジタルトランスフォーメーションイニシアチブに貢献。",
+                history_role4: "フリーランスWeb開発者", history_company4: "自営業", history_desc4: "中小企業向けにフロントエンド開発サービスとUI/UX実装を提供。",
+                history_role5: "ジュニアWeb開発者", history_desc5: "Native PHPとMySQLを使用して病院情報システムに従事。",
+                history_role6: "ソフトウェア開発者（OJT）", history_desc6: "VB.NETとMySQLを使用してデスクトップアプリケーションを開発。",
+                history_role7: "IT技術者（OJT）", history_desc7: "ハードウェアメンテナンス、ネットワーク設定、基本的なソフトウェアトラブルシューティングを担当。",
+                stack_title: "技術スタック", stack_frontend: "フロントエンド", stack_backend: "バックエンド", stack_database: "データベース", stack_tools: "ツールとDevOps",
+                projects_title: "注目のプロジェクト",
+                project1_title: "LGU苦情追跡システム ダバオオリエンタル", project1_desc: "地方自治体の苦情管理を効率化するために設計された包括的なコミュニティ追跡システム。",
+                project2_title: "病院血液ロケーター Web & モバイル", project2_desc: "病院が血液在庫を効率的に追跡・管理できるリアルタイムクロスプラットフォームアプリケーション。",
+                project3_title: "ダバオ市新型コロナ管理システム", project3_desc: "パンデミックデータ、ワクチン接種状況、健康指標を管理する堅牢な追跡・報告プラットフォーム。",
+                project4_title: "バランガイ管理システム", project4_desc: "プロファイリング、文書リクエスト、記録管理を含むバランガイ運営の完全な管理ソリューション。",
+                project5_title: "オンライン採用・選考配置システム", project5_desc: "採用プロセス、応募者追跡、選考を効率化するために設計された自動化採用プラットフォーム。",
+                project6_title: "在庫管理システム（POS付き）", project6_desc: "在庫レベル、サプライヤー管理、POS取引を追跡するデスクトップベースのアプリケーション。",
+                tag_government: "政府", tag_mobile: "モバイル", tag_web: "Web", tag_analytics: "分析", tag_desktop: "デスクトップアプリ",
+                contact_title: "お問い合わせ", contact_name: "お名前", contact_name_placeholder: "あなたの名前",
+                contact_email: "メールアドレス", contact_email_placeholder: "あなたのメール",
+                contact_message: "メッセージ", contact_message_placeholder: "どのようにお手伝いできますか？",
+                contact_send: "メッセージを送信",
+                footer_version: "ポートフォリオ バージョン1", footer_copy: "© 2026 Danrick C. Tekiko. 全著作権所有。"
+            },
+            es: {
+                nav_home: "Inicio", nav_about: "Sobre Mí", nav_history: "Historial", nav_stack: "Tecnologías",
+                nav_projects: "Proyectos", nav_contact: "Contacto",
+                hero_greeting: "Soy <br><span>Danrick C. Tekiko</span>", hero_i_am: "Soy un", hero_desc: "Construyendo aplicaciones web escalables con tecnologías modernas. Experto en Laravel, Vue.js, React.js y Desarrollo Full Stack.",
+                hero_btn: "Ver Mi Trabajo", spin_btn: "Girar",
+                about_title: "Sobre Mí", about_p1: "¡Hola! Soy Danrick C. Tekiko, un apasionado Desarrollador Full Stack con sede en Filipinas. Me especializo en construir sistemas backend robustos e interfaces frontend interactivas.",
+                about_p2: "Con una sólida base en tecnologías web modernas, transformo problemas complejos en soluciones elegantes y fáciles de usar. Aprendo constantemente nuevas herramientas para mantenerme a la vanguardia en la industria tecnológica.",
+                about_years: "Años Exp.", about_projects: "Proyectos", about_clients: "Clientes Felices",
+                about_philosophy: "Mi Filosofía", about_quote: '"Código limpio, arquitectura eficiente y diseño centrado en el usuario son los pilares de mi proceso de desarrollo."',
+                history_title: "Historial Laboral", history_role1: "Desarrollador Full Stack", history_desc1: "Liderando el desarrollo de aplicaciones web empresariales usando Laravel y Vue.js. Gestionando arquitectura de sistemas y optimización de bases de datos.",
+                history_role2: "Desarrollador Web Freelance", history_company2: "Autónomo", history_desc2: "Desarrollé soluciones web personalizadas para varios clientes, enfocándome en plataformas de comercio electrónico y CMS.",
+                history_role3: "Desarrollador Web", history_desc3: "Contribuí a las iniciativas de transformación digital del gobierno de la ciudad, incluyendo el Sistema de Gestión Covid.",
+                history_role4: "Desarrollador Web Freelance", history_company4: "Autónomo", history_desc4: "Proporcioné servicios de desarrollo frontend e implementación de UI/UX para pequeñas y medianas empresas.",
+                history_role5: "Desarrollador Web Junior", history_desc5: "Trabajé en sistemas de información hospitalaria usando PHP Nativo y MySQL.",
+                history_role6: "Desarrollador de Software (OJT)", history_desc6: "Desarrollé aplicaciones de escritorio usando VB.NET y MySQL.",
+                history_role7: "Técnico de TI (OJT)", history_desc7: "Manejé mantenimiento de hardware, configuración de redes y solución básica de problemas de software.",
+                stack_title: "Tecnologías", stack_frontend: "Frontend", stack_backend: "Backend", stack_database: "Base de Datos", stack_tools: "Herramientas y DevOps",
+                projects_title: "Proyectos Destacados",
+                project1_title: "Sistema de Seguimiento de Quejas LGU Davao Oriental", project1_desc: "Un sistema integral de seguimiento comunitario diseñado para agilizar la gestión de quejas para la unidad de gobierno local.",
+                project2_title: "Localizador de Sangre Hospitalario Web y Móvil", project2_desc: "Aplicación multiplataforma en tiempo real que permite a los hospitales rastrear y gestionar el inventario de sangre de manera eficiente.",
+                project3_title: "Sistema de Gestión Covid para el Gobierno de la Ciudad de Davao", project3_desc: "Plataforma robusta de seguimiento e informes para gestionar datos pandémicos, estado de vacunación y métricas de salud.",
+                project4_title: "Sistema de Gestión de Barangay", project4_desc: "Solución administrativa completa para operaciones de barangay incluyendo perfiles, solicitudes de documentos y registros.",
+                project5_title: "Sistema de Reclutamiento y Selección en Línea", project5_desc: "Plataforma de contratación automatizada diseñada para agilizar el proceso de reclutamiento, seguimiento de candidatos y selección.",
+                project6_title: "Sistema de Gestión de Inventario con POS", project6_desc: "Aplicación de escritorio para seguimiento de niveles de stock, gestión de proveedores y transacciones de Punto de Venta.",
+                tag_government: "Gobierno", tag_mobile: "Móvil", tag_web: "Web", tag_analytics: "Análisis", tag_desktop: "App Escritorio",
+                contact_title: "Contáctanos", contact_name: "Nombre", contact_name_placeholder: "Tu Nombre",
+                contact_email: "Correo", contact_email_placeholder: "Tu Correo",
+                contact_message: "Mensaje", contact_message_placeholder: "¿Cómo puedo ayudarte?",
+                contact_send: "Enviar Mensaje",
+                footer_version: "Portafolio Versión 1", footer_copy: "© 2026 Danrick C. Tekiko. Todos los Derechos Reservados."
+            }
+        };
+
+        let currentLang = 'en';
+        const typewriterPhrases = {
+            en: ["Full Stack Developer"],
+            fil: ["Full Stack Developer"],
+            ja: ["フルスタック開発者"],
+            es: ["Desarrollador Full Stack"]
+        };
+        let currentTypewriterPhrases = typewriterPhrases[currentLang];
+
+        // --- Apply Translations ---
+        function applyTranslations(lang) {
+            currentLang = lang;
+            currentTypewriterPhrases = typewriterPhrases[lang];
+            
+            // Update data-i18n elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    // Handle hero_greeting which contains HTML
+                    if (key === 'hero_greeting') {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Reset typewriter
+            resetTypewriter();
+        }
+
+        // --- Language Switcher ---
+        const langBtns = document.querySelectorAll('.lang-btn');
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                // Update active button
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // Apply translations
+                applyTranslations(lang);
+                // Close mobile menu if open
+                closeMenu();
+            });
+        });
+
+        // --- Mobile Menu Logic ---
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const menuIcon = menuBtn.querySelector('i');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        function closeMenu() {
+            if (window.innerWidth <= 768) {
+                navLinks.classList.remove('active');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+
+        // --- Theme Toggle ---
+        const themeToggle = document.getElementById('themeToggle');
+        const profilePic = document.getElementById('profilePic');
+        
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const normalSrc = profilePic.getAttribute('data-normal-src');
+            const tiredSrc = profilePic.getAttribute('data-tired-src');
+            const isDark = document.body.classList.contains('dark-mode');
+            const iconClass = isDark ? 'fa-sun' : 'fa-moon';
+            const icon = themeToggle.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-moon', 'fa-sun');
+                icon.classList.add(iconClass);
+            }
+            if (isDark) {
+                profilePic.style.opacity = '0';
+                setTimeout(() => {
+                    profilePic.src = tiredSrc;
+                    profilePic.style.opacity = '1';
+                }, 300);
+            } else {
+                profilePic.style.opacity = '0';
+                setTimeout(() => {
+                    profilePic.src = normalSrc;
+                    profilePic.style.opacity = '1';
+                }, 300);
+            }
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // --- Typewriter Effect ---
+        const textElement = document.getElementById('typewriter');
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typewriterTimeout;
+
+        function resetTypewriter() {
+            clearTimeout(typewriterTimeout);
+            phraseIndex = 0;
+            charIndex = 0;
+            isDeleting = false;
+            textElement.textContent = '';
+            type();
+        }
+
+        function type() {
+            const phrases = currentTypewriterPhrases;
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typewriterTimeout = setTimeout(type, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typewriterTimeout = setTimeout(type, 500);
+            } else {
+                typewriterTimeout = setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+        type();
+
+        // --- Orbit Animation ---
+        const spinBtn = document.getElementById('spinBtn');
+        const orbitContainer = document.getElementById('orbitContainer');
+
+        function triggerSpin() {
+            orbitContainer.classList.add('spin-crazy');
+            profilePic.classList.add('profile-bounce');
+            setTimeout(() => {
+                orbitContainer.classList.remove('spin-crazy');
+                profilePic.classList.remove('profile-bounce');
+            }, 2000);
+        }
+
+        profilePic.addEventListener('click', triggerSpin);
+        spinBtn.addEventListener('click', triggerSpin);
+
+        // --- Timeline Observer ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+        // --- Particles ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#0056b3" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#0056b3", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } } }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
